@@ -329,7 +329,8 @@ kbd {
 .viewer__info dd { margin: 0; color: #cfcdc6; font-size: 15px; }
 .viewer__controls { display: flex; gap: 6px; margin-top: auto; padding-top: 28px; }
 .viewer__controls button { flex: 1; height: 40px; border: 1px solid var(--line-strong); border-radius: 10px; transition: background 0.2s, color 0.2s; }
-.viewer__controls button:hover { background: var(--text); color: var(--bg); }
+.viewer__controls button:hover:not(:disabled) { background: var(--text); color: var(--bg); }
+.viewer__controls button:disabled { opacity: 0.3; cursor: default; }
 .viewer__tc { margin: 12px 0 0; color: var(--dim); font-variant-numeric: tabular-nums; }
 .viewer__close {
   position: absolute; top: 14px; right: 14px; height: 30px; padding: 0 10px;

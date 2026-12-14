@@ -64,7 +64,7 @@ function card(item, i) {
   el.innerHTML = `
     <button class="card__btn" type="button" aria-label="Watch ${item.title}">
       <div class="card__frame">
-        <img src="media/${item.id}.jpg" alt="" loading="lazy" decoding="async" width="540" height="960">
+        <img src="media/${item.id}.jpg?v=2" alt="" loading="lazy" decoding="async" width="540" height="960">
         <video muted loop playsinline preload="none"></video>
         <div class="card__shade"></div>
         <div class="card__top"><span>${pad(i + 1)}</span><span class="card__tc">00:00</span></div>
@@ -136,12 +136,24 @@ const fill = $("#scrubFill");
 const scrub = $("#scrub");
 let current = 0;
 
+// prev/next stay inside the section the video belongs to
+const group = (i) => (i < ADS.length ? [0, ADS.length - 1] : [ADS.length, ALL.length - 1]);
+
+function step(d) {
+  const [lo, hi] = group(current);
+  const i = current + d;
+  if (i >= lo && i <= hi) show(i);
+}
+
 function show(i) {
-  current = (i + ALL.length) % ALL.length;
+  current = i;
   const item = ALL[current];
   const isAd = current < ADS.length;
+  const [lo, hi] = group(current);
+  $("#vPrev").disabled = current === lo;
+  $("#vNext").disabled = current === hi;
   vVideo.src = `media/${item.id}.mp4`;
-  vVideo.poster = `media/${item.id}.jpg`;
+  vVideo.poster = `media/${item.id}.jpg?v=2`;
   $("#vIdx").textContent = `${isAd ? "Spec ad" : "Brand film"} ${pad((isAd ? current : current - ADS.length) + 1)}`;
   $("#vTitle").textContent = item.title;
   $("#vMeta").textContent = `${item.dur} · 9:16 · ${item.tags.join(" · ")}`;
@@ -175,7 +187,7 @@ const mute = () => {
 
 vVideo.addEventListener("play", () => playBtn.classList.remove("is-paused"));
 vVideo.addEventListener("pause", () => playBtn.classList.add("is-paused"));
-vVideo.addEventListener("ended", () => show(current + 1));
+vVideo.addEventListener("ended", () => (current === group(current)[1] ? playBtn.classList.add("is-paused") : step(1)));
 vVideo.addEventListener("loadedmetadata", () => ($("#vDur").textContent = clock(vVideo.duration)));
 vVideo.addEventListener("timeupdate", () => {
   if (!vVideo.duration) return;
@@ -186,8 +198,8 @@ vVideo.addEventListener("timeupdate", () => {
 });
 
 playBtn.addEventListener("click", toggle);
-$("#vPrev").addEventListener("click", () => show(current - 1));
-$("#vNext").addEventListener("click", () => show(current + 1));
+$("#vPrev").addEventListener("click", () => step(-1));
+$("#vNext").addEventListener("click", () => step(1));
 $("#vMute").addEventListener("click", mute);
 $("#viewerClose").addEventListener("click", closeViewer);
 viewer.addEventListener("cancel", (e) => { e.preventDefault(); closeViewer(); });
@@ -214,8 +226,8 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "?") { keys.open ? keys.close() : keys.showModal(); return; }
   if (!viewer.open) return;
   if (e.key === " " || e.key === "k") { e.preventDefault(); toggle(); }
-  else if (e.key === "ArrowRight") show(current + 1);
-  else if (e.key === "ArrowLeft") show(current - 1);
+  else if (e.key === "ArrowRight") step(1);
+  else if (e.key === "ArrowLeft") step(-1);
   else if (e.key === "m") mute();
 });
 keys.addEventListener("click", (e) => { if (e.target === keys) keys.close(); });
