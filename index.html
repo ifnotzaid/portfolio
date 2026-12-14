@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zaid Husam Eddin · AI video</title>
+  <meta name="description" content="AI video ads and brand films, and the pipelines that edit them.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c0c0b">
+  <meta property="og:title" content="Zaid Husam Eddin · AI video">
+  <meta property="og:description" content="AI video ads and brand films, and the pipelines that edit them.">
+  <meta property="og:image" content="media/kings-bad-day.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0c0b'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ff5b2e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar__name" href="#top">Zaid Husam Eddin</a>
+    <p class="bar__status mono"><span class="dot"></span>Open to work <span class="sep">/</span> Istanbul <time id="clock">--:--</time></p>
+    <nav class="bar__nav">
+      <a href="#work">Work</a>
+      <a href="#films">Films</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow mono reveal">AI Content Producer · Portfolio</p>
+        <h1 class="hero__title">
+          <span class="line"><span>AI video,</span></span>
+          <span class="line"><span><em>engineered.</em></span></span>
+        </h1>
+        <p class="hero__lede reveal">I make video ads and brand films with generative AI, then write the code that edits them. Software engineering graduate who picks the cheapest tool mix that still looks premium, and catches the bad frame before it ships.</p>
+        <dl class="specs reveal">
+          <div><dt>Output</dt><dd><span data-count="1000">0</span>+ images · <span data-count="300">0</span>+ video ads</dd></div>
+          <div><dt>Video</dt><dd>Seedance · Kling · MAGI-2</dd></div>
+          <div><dt>Edit</dt><dd>Python · ffmpeg · Claude Code</dd></div>
+          <div><dt>Languages</dt><dd>EN · AR · TR · RU</dd></div>
+        </dl>
+        <div class="hero__cta reveal">
+          <a class="btn btn--solid magnetic" href="#work"><span>Watch the work</span></a>
+          <a class="btn magnetic" href="media/test-plan.pdf" target="_blank" rel="noopener"><span>Read the test plan</span></a>
+        </div>
+      </div>
+
+      <figure class="monitor reveal" aria-label="Showreel preview">
+        <div class="monitor__screen">
+          <video id="heroVideo" src="media/kings-bad-day.mp4" poster="media/kings-bad-day.jpg" muted loop playsinline preload="metadata"></video>
+          <div class="monitor__hud mono">
+            <span class="rec"><i></i>REC</span>
+            <span id="heroTc">00:00:00:00</span>
+          </div>
+          <div class="monitor__safe" aria-hidden="true"></div>
+        </div>
+        <figcaption class="mono">01 · King's Bad Day · 9:16 · 1080×1920</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="work">
+      <header class="section__head">
+        <p class="section__num mono">01</p>
+        <div>
+          <h2>Royal Match spec ads</h2>
+          <p class="section__note">Unofficial spec work, not made for or affiliated with Dream Games. Gameplay from my own recordings. Open any ad to watch it with sound.</p>
+        </div>
+      </header>
+      <div class="grid" id="adGrid"></div>
+    </section>
+
+    <section class="section" id="films">
+      <header class="section__head">
+        <p class="section__num mono">02</p>
+        <div>
+          <h2>Brand films <em>for Bereket Taş</em></h2>
+          <p class="section__note">Cinematic films for an established Turkish gemstone jewellery brand I produce AI images and video ads for. Arabic voice lines with English subtitles, aimed at Gulf audiences.</p>
+        </div>
+      </header>
+      <div class="grid grid--films" id="filmGrid"></div>
+    </section>
+
+    <section class="section" id="pipeline">
+      <header class="section__head">
+        <p class="section__num mono">03</p>
+        <div>
+          <h2>How it gets made</h2>
+          <p class="section__note">The same idea as a software build: fixed inputs, small steps, and a check at every stage. A new hook on an existing body becomes a finished ad in one command.</p>
+        </div>
+      </header>
+
+      <ol class="flow" id="flow">
+        <li><span class="mono">01</span><h3>Brief</h3><p>One hypothesis per ad. Everything else stays fixed so the test is clean.</p></li>
+        <li><span class="mono">02</span><h3>References</h3><p>Real game art and product photos as references, so characters stay on-model.</p></li>
+        <li><span class="mono">03</span><h3>Generate</h3><p>Shot scripts second by second. Cheapest model that clears the quality bar.</p></li>
+        <li><span class="mono">04</span><h3>Review</h3><p>Frame-by-frame contact sheets. Regenerate only the broken second, not the shot.</p></li>
+        <li><span class="mono">05</span><h3>Assemble</h3><p>Python and ffmpeg cut gameplay to the beat, add voice, cards and loudness.</p></li>
+        <li><span class="mono">06</span><h3>Measure</h3><p>Hook rate, CTR, IPM, CPI, then retention. Scale the winner, cut new hooks.</p></li>
+      </ol>
+
+      <div class="split">
+        <div class="code reveal">
+          <div class="code__tabs mono" role="tablist">
+            <button role="tab" aria-selected="true" data-tab="splice">splice.py</button>
+            <button role="tab" aria-selected="false" data-tab="beats">beats.py</button>
+            <button class="code__copy" type="button" aria-label="Copy code">copy</button>
+          </div>
+          <pre class="code__body mono" data-panel="splice"><code><span class="c"># the King's spin glitched for one second.</span>
+<span class="c"># regenerate only that second with first/last-frame</span>
+<span class="c"># control, then splice it back on the exact frame.</span>
+run([<span class="s">"-i"</span>, <span class="s">"sing.mp4"</span>, <span class="s">"-i"</span>, <span class="s">"spin.mp4"</span>,
+     <span class="s">"-filter_complex"</span>,
+     <span class="s">"[0:v]trim=0:7.35,setpts=PTS-STARTPTS[p];"</span>
+     <span class="s">"[1:v]trim=0:2.3,setpts=(PTS-STARTPTS)*0.43[q];"</span>
+     <span class="s">"[p][q]concat=n=2:v=1:a=0[v]"</span>,
+     <span class="s">"-map"</span>, <span class="s">"[v]"</span>, <span class="s">"-map"</span>, <span class="s">"0:a"</span>, *ENC, <span class="s">"k.mp4"</span>])</code></pre>
+          <pre class="code__body mono" data-panel="beats" hidden><code><span class="k">from</span> faster_whisper <span class="k">import</span> WhisperModel
+
+<span class="c"># word timestamps from the jingle, so every</span>
+<span class="c"># gameplay cut lands on a sung downbeat</span>
+segs, _ = WhisperModel(<span class="s">"small"</span>).transcribe(
+    <span class="s">"jingle.mp3"</span>, word_timestamps=<span class="k">True</span>)
+words = [w <span class="k">for</span> s <span class="k">in</span> segs <span class="k">for</span> w <span class="k">in</span> s.words]
+cuts = [w.start <span class="k">for</span> w <span class="k">in</span> words
+        <span class="k">if</span> w.word.strip(<span class="s">" ,!?"</span>).lower() <span class="k">in</span> {<span class="s">"pop"</span>, <span class="s">"match"</span>, <span class="s">"save"</span>}]</code></pre>
+        </div>
+
+        <div class="log reveal">
+          <p class="log__title mono">git log --oneline models/</p>
+          <ol>
+            <li><span class="hash mono">a3f9c21</span><div><strong>Kling</strong><p>Started here: cheapest while I learned the craft.</p></div></li>
+            <li><span class="hash mono">7be04d8</span><div><strong>Seedance, low res + upscale</strong><p>Sharper results for about the same credits.</p></div></li>
+            <li class="is-head"><span class="hash mono">e51c6aa</span><div><strong>MAGI-2 <span class="tag mono">HEAD</span></strong><p>Close to Seedance quality at a fraction of the price. More variations per budget.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <p class="section__num mono">04</p>
+      <h2 class="contact__title">Let's make the next <em>winning hook.</em></h2>
+      <div class="contact__links">
+        <a class="pill magnetic" href="https://www.linkedin.com/in/zaid-husam-eddin" target="_blank" rel="noopener"><span>LinkedIn</span><i aria-hidden="true">↗</i></a>
+        <a class="pill magnetic" href="https://github.com/ifnotzaid" target="_blank" rel="noopener"><span>GitHub</span><i aria-hidden="true">↗</i></a>
+        <a class="pill magnetic" href="https://drive.google.com/drive/folders/1ENlIvH-o6B6gi9esRPYucJjZtN6ACI9m" target="_blank" rel="noopener"><span>Full-quality files</span><i aria-hidden="true">↗</i></a>
+        <button class="pill magnetic" id="copyLink" type="button"><span>Copy page link</span><i aria-hidden="true">⧉</i></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <p>Hand-written HTML, CSS and vanilla JS. No framework, no template. <span id="weight"></span></p>
+    <p>Press <kbd>?</kbd> for shortcuts</p>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Video player">
+    <div class="viewer__stage">
+      <video id="viewerVideo" playsinline preload="auto"></video>
+      <button class="viewer__play" id="viewerPlay" type="button" aria-label="Play or pause"></button>
+      <div class="viewer__scrub" id="scrub" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="viewer__fill" id="scrubFill"></div>
+      </div>
+    </div>
+    <aside class="viewer__info">
+      <p class="mono viewer__idx" id="vIdx"></p>
+      <h3 id="vTitle"></h3>
+      <p class="mono viewer__meta" id="vMeta"></p>
+      <dl id="vDetails"></dl>
+      <div class="viewer__controls mono">
+        <button type="button" id="vPrev" aria-label="Previous">← prev</button>
+        <button type="button" id="vMute" aria-label="Toggle sound">sound on</button>
+        <button type="button" id="vNext" aria-label="Next">next →</button>
+      </div>
+      <p class="viewer__tc mono"><span id="vTc">00:00</span> / <span id="vDur">00:00</span></p>
+    </aside>
+    <button class="viewer__close" id="viewerClose" type="button" aria-label="Close">esc</button>
+  </dialog>
+
+  <dialog class="keys" id="keys" aria-label="Keyboard shortcuts">
+    <h3>Shortcuts</h3>
+    <ul class="mono">
+      <li><kbd>space</kbd> play / pause</li>
+      <li><kbd>←</kbd><kbd>→</kbd> previous / next video</li>
+      <li><kbd>m</kbd> sound on / off</li>
+      <li><kbd>esc</kbd> close</li>
+      <li><kbd>?</kbd> this panel</li>
+    </ul>
+  </dialog>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
