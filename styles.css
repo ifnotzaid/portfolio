@@ -176,7 +176,7 @@ kbd {
 
 /* cards */
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
-.grid--films { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; }
+.grid--films { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 .card { position: relative; perspective: 900px; }
 .card__btn { display: block; width: 100%; text-align: left; }

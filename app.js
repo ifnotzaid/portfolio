@@ -29,6 +29,12 @@ const ADS = [
 
 const FILMS = [
   {
+    id: "bt-paris", t: 12.8, title: "Paris", dur: "0:23", tags: ["French", "Brand film"],
+    line: "\"I'm never late. Others arrive. Me... I make an entrance.\"",
+    tests: "A French-language luxury mood for the brand, beyond the Gulf market: confidence, arrival, Paris at night.",
+    made: "One recurring model across every shot, from the watch and earring close-ups to the car door and the walk-up, with wet-cobblestone night lighting matched shot to shot.",
+  },
+  {
     id: "bt-desert", t: 2.5, title: "Desert", dur: "0:43", tags: ["Arabic", "Brand film"],
     line: "A rider, a vintage car, a Bedouin tent, and the stones laid out on the sand.",
     tests: "Premium brand storytelling for Gulf audiences, with recurring characters across shots.",
