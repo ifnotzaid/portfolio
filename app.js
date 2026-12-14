@@ -84,13 +84,12 @@ function card(item, i) {
   const bar = $(".card__bar", el);
 
   // start on the cover frame and only swap once a real frame is drawn, so there is no jump
+  // the video waits on the cover frame, so showing it never jumps
   let wanted = false;
   const go = () => {
     if (!wanted) return;
-    video.play().then(() => {
-      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(() => wanted && el.classList.add("is-playing"));
-      else el.classList.add("is-playing");
-    }).catch(() => {});
+    el.classList.add("is-playing");
+    video.play().catch(() => {});
   };
   const start = () => {
     wanted = true;
@@ -104,6 +103,8 @@ function card(item, i) {
     wanted = false;
     video.pause();
     el.classList.remove("is-playing");
+    // rewind to the cover frame once the fade out is done
+    setTimeout(() => { if (!wanted && video.readyState) video.currentTime = item.t; }, 400);
   };
 
   video.addEventListener("timeupdate", () => {
