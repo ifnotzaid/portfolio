@@ -2,25 +2,25 @@
 
 const ADS = [
   {
-    id: "kings-bad-day", title: "King's Bad Day", dur: "0:29", tags: ["Story", "Animation"],
+    id: "kings-bad-day", t: 3.2, title: "King's Bad Day", dur: "0:29", tags: ["Story", "Animation"],
     line: "A Pixar-style King fixes a crack, falls and floods the hall: \"help?\"",
     tests: "Whether a story-first King-in-peril hook in the brand's own style holds attention longer than a gameplay-first open.",
     made: "King kept on-model with references cut from the game's own art, animated with MAGI-2, then real gameplay.",
   },
   {
-    id: "royal-jingle", title: "Royal Jingle", dur: "0:24", tags: ["Music", "Lip-sync"],
+    id: "royal-jingle", t: 6, title: "Royal Jingle", dur: "0:24", tags: ["Music", "Lip-sync"],
     line: "The King sings an original jingle; gameplay cuts land on the beat.",
     tests: "Whether a sound-led, repeatable earworm lifts completion and brand recall with sound on.",
     made: "Original jingle (ElevenLabs Music), King lip-synced to the verse, cuts placed with Whisper word timestamps. A glitched spin was regenerated with first/last-frame control.",
   },
   {
-    id: "help-me", title: "King \"Help me\"", dur: "0:26", tags: ["Live action", "Hook test"],
+    id: "help-me", t: 2.5, title: "King \"Help me\"", dur: "0:26", tags: ["Live action", "Hook test"],
     line: "A live-action King trapped in a glass cell as the water rises.",
     tests: "Whether the proven \"save the King\" peril still works in live action and feels new next to animated competitors.",
     made: "Live-action hook generated from text, then a shared gameplay body, so only the hook changes between ads.",
   },
   {
-    id: "phone-steal", title: "2 AM Phone Steal", dur: "0:26", tags: ["UGC", "Hook test"],
+    id: "phone-steal", t: 4, title: "2 AM Phone Steal", dur: "0:26", tags: ["UGC", "Hook test"],
     line: "\"One more level.\" Then his partner grabs the phone and keeps playing.",
     tests: "Whether relatable can't-stop-playing humour converts casual players at a lower CPI.",
     made: "A real game screenshot as the reference so the phone shows Royal Match. Regenerated until the swipes looked like real play.",
@@ -29,19 +29,19 @@ const ADS = [
 
 const FILMS = [
   {
-    id: "bt-desert", title: "Desert", dur: "0:43", tags: ["Arabic", "Brand film"],
+    id: "bt-desert", t: 2.5, title: "Desert", dur: "0:43", tags: ["Arabic", "Brand film"],
     line: "A rider, a vintage car, a Bedouin tent, and the stones laid out on the sand.",
     tests: "Premium brand storytelling for Gulf audiences, with recurring characters across shots.",
     made: "Shot-by-shot scripts with reference images of the real pieces, matched golden-hour lighting, Arabic voice lines with English subtitles.",
   },
   {
-    id: "bt-sea", title: "Sea", dur: "0:30", tags: ["Arabic", "Brand film"],
+    id: "bt-sea", t: 2.5, title: "Sea", dur: "0:30", tags: ["Arabic", "Brand film"],
     line: "A pearl diver goes under; a dhow at sunset; pearls passed hand to hand.",
     tests: "A heritage story (pearl diving) that ties the product to the region.",
     made: "Underwater and surface shots kept consistent in character and colour, ending on the logo card.",
   },
   {
-    id: "bt-night", title: "Night", dur: "0:30", tags: ["Arabic", "Brand film"],
+    id: "bt-night", t: 1, title: "Night", dur: "0:30", tags: ["Arabic", "Brand film"],
     line: "A fortress under the Milky Way, an amethyst geode, a moonstone pendant.",
     tests: "A night-sky mood for the moonstone and amethyst pieces.",
     made: "Night scenes with lantern and starlight, product close-ups matched to the real stones, logo resolved against the stars.",
@@ -83,11 +83,25 @@ function card(item, i) {
   const tc = $(".card__tc", el);
   const bar = $(".card__bar", el);
 
+  // start on the cover frame and only swap once a real frame is drawn, so there is no jump
+  let wanted = false;
+  const go = () => {
+    if (!wanted) return;
+    video.play().then(() => {
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(() => wanted && el.classList.add("is-playing"));
+      else el.classList.add("is-playing");
+    }).catch(() => {});
+  };
   const start = () => {
-    if (!video.src) video.src = `media/${item.id}.mp4`;
-    video.play().then(() => el.classList.add("is-playing")).catch(() => {});
+    wanted = true;
+    if (video.src) return go();
+    video.addEventListener("loadedmetadata", () => (video.currentTime = item.t), { once: true });
+    video.addEventListener("seeked", go, { once: true });
+    video.preload = "auto";
+    video.src = `media/${item.id}.mp4`;
   };
   const stop = () => {
+    wanted = false;
     video.pause();
     el.classList.remove("is-playing");
   };
@@ -153,7 +167,6 @@ function show(i) {
   $("#vPrev").disabled = current === lo;
   $("#vNext").disabled = current === hi;
   vVideo.src = `media/${item.id}.mp4`;
-  vVideo.poster = `media/${item.id}.jpg?v=2`;
   $("#vIdx").textContent = `${isAd ? "Spec ad" : "Brand film"} ${pad((isAd ? current : current - ADS.length) + 1)}`;
   $("#vTitle").textContent = item.title;
   $("#vMeta").textContent = `${item.dur} · 9:16 · ${item.tags.join(" · ")}`;
@@ -222,7 +235,7 @@ scrub.addEventListener("pointerup", () => scrub.removeEventListener("pointermove
 
 const keys = $("#keys");
 document.addEventListener("keydown", (e) => {
-  if (e.target.closest("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest?.("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "?") { keys.open ? keys.close() : keys.showModal(); return; }
   if (!viewer.open) return;
   if (e.key === " " || e.key === "k") { e.preventDefault(); toggle(); }
@@ -236,6 +249,10 @@ keys.addEventListener("click", (e) => { if (e.target === keys) keys.close(); });
 
 const heroVideo = $("#heroVideo");
 const heroTc = $("#heroTc");
+// begin on the poster frame (the fall) so the first play does not jump
+const heroStart = () => (heroVideo.currentTime = 3.2);
+if (heroVideo.readyState >= 1) heroStart();
+else heroVideo.addEventListener("loadedmetadata", heroStart, { once: true });
 let heroInView = false;
 new IntersectionObserver(([e]) => {
   heroInView = e.isIntersecting;
